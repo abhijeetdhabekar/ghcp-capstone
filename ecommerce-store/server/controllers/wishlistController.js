@@ -3,17 +3,36 @@ const mongoose = require('mongoose');
 const User = require('../models/User');
 const Product = require('../models/Product');
 
+const wishlistProductFields = 'name image price category countInStock rating numReviews';
+
+const getPopulatedWishlist = async (userId) => {
+  const user = await User.findById(userId)
+    .select('wishlist')
+    .populate({ path: 'wishlist', select: wishlistProductFields });
+
+  if (!user) {
+    const error = new Error('User not found');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return user.wishlist.filter(Boolean);
+};
+
+const sendWishlist = async (userId, res) => {
+  const wishlist = await getPopulatedWishlist(userId);
+  res.json({
+    success: true,
+    count: wishlist.length,
+    wishlist
+  });
+};
+
 // @desc    List wishlist items for logged-in user
 // @route   GET /api/wishlist
 // @access  Private
 const getWishlist = asyncHandler(async (req, res) => {
-  const user = await User.findById(req.user._id).populate('wishlist');
-
-  res.json( {
-    success: true,
-    count: user?.wishlist?.length || 0,
-    wishlist: user?.wishlist || []
-  });
+  await sendWishlist(req.user._id, res);
 });
 
 // @desc    Add product to wishlist (idempotent)
@@ -29,21 +48,21 @@ const addToWishlist = asyncHandler(async (req, res) => {
 
   const product = await Product.findById(productId);
   if (!product) {
-    res.status(404);
-    throw new Error('Product not found');
+    const error = new Error('Product not found');
+    error.statusCode = 404;
+    throw error;
   }
-  await User.updateOne(
+  const result = await User.updateOne(
     { _id: req.user._id },
     { $addToSet: { wishlist: product._id } }
   );
 
-  const user = await User.findById(req.user._id).populate('wishlist');
-
-  res.json( {
-    success: true,
-    count: user?.wishlist?.length || 0,
-    wishlist: user?.wishlist || []
-  });
+  if (result.matchedCount === 0) {
+    const error = new Error('User not found');
+    error.statusCode = 404;
+    throw error;
+  }
+  await sendWishlist(req.user._id, res);
 });
 
 // @desc    Remove product from wishlist (idempotent)
@@ -59,21 +78,21 @@ const removeFromWishlist = asyncHandler(async (req, res) => {
 
   const product = await Product.findById(productId);
   if (!product) {
-    res.status(404);
-    throw new Error('Product not found');
+    const error = new Error('Product not found');
+    error.statusCode = 404;
+    throw error;
   }
-  await User.updateOne(
+  const result = await User.updateOne(
     { _id: req.user._id },
     { $pull: { wishlist: product._id } }
   );
 
-  const user = await User.findById(req.user._id).populate('wishlist');
-
-  res.json({
-    success: true,
-    count: user?.wishlist?.length || 0,
-    wishlist: user?.wishlist || []
-  });
+  if (result.matchedCount === 0) {
+    const error = new Error('User not found');
+    error.statusCode = 404;
+    throw error;
+  }
+  await sendWishlist(req.user._id, res);
 });
 
 module.exports = { getWishlist, addToWishlist, removeFromWishlist };

@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
 
 export default function Header() {
   const [keyword, setKeyword] = useState('');
   const navigate = useNavigate();
   const { user, logout, isAdmin } = useAuth();
   const { itemsCount } = useCart();
+  const { itemsCount: wishlistCount } = useWishlist();
 
   const submitSearch = (e) => {
     e.preventDefault();
@@ -41,6 +43,10 @@ export default function Header() {
           </Link>
           {user ? (
             <>
+              <Link to="/wishlist" className="cart-badge">
+                Wishlist
+                {wishlistCount > 0 && <span className="cart-count">{wishlistCount}</span>}
+              </Link>
               <Link to="/orders">Orders</Link>
               {isAdmin && <Link to="/admin">Admin</Link>}
               <button className="btn btn-sm" onClick={logout}>

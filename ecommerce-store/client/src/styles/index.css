@@ -260,12 +260,40 @@ img {
   gap: 20px;
 }
 .product-card {
+  position: relative;
   border: var(--border);
   background: var(--white);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.product-card-link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.wishlist-toggle,
+.wishlist-signin {
+  align-self: flex-start;
+  margin: 0 14px 14px;
+  padding: 8px 12px;
+  border: var(--border);
+  background: var(--lime);
+  color: var(--black);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.wishlist-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.wishlist-card-error {
+  margin: 0 14px 14px;
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 .product-card:hover {
   transform: translate(-3px, -3px);
