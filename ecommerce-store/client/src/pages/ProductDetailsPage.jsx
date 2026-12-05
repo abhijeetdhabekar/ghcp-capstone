@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import api from '../api/axios';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { useWishlist } from '../context/WishlistContext';
 import Loader from '../components/Loader';
 import Message from '../components/Message';
 
@@ -11,12 +12,19 @@ export default function ProductDetailsPage() {
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const { user } = useAuth();
+  const {
+    addToWishlist,
+    removeFromWishlist,
+    isInWishlist,
+    loading: wishlistLoading
+  } = useWishlist();
 
   const [product, setProduct] = useState(null);
   const [qty, setQty] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [added, setAdded] = useState(false);
+  const [wishlistError, setWishlistError] = useState('');
 
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
@@ -44,6 +52,14 @@ export default function ProductDetailsPage() {
     addToCart(product, qty);
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
+  };
+
+  const toggleWishlist = async () => {
+    setWishlistError('');
+    const succeeded = isInWishlist(product._id)
+      ? await removeFromWishlist(product._id)
+      : await addToWishlist(product._id);
+    if (!succeeded) setWishlistError('Unable to update wishlist. Please try again.');
   };
 
   const submitReview = async (e) => {
@@ -121,6 +137,28 @@ export default function ProductDetailsPage() {
             >
               {added ? 'Added ✓' : 'Add to Cart'}
             </button>
+            {user ? (
+              <button
+                className="btn btn-block"
+                style={{ marginTop: 12 }}
+                type="button"
+                disabled={wishlistLoading}
+                aria-pressed={isInWishlist(product._id)}
+                onClick={toggleWishlist}
+              >
+                {isInWishlist(product._id) ? '♥ Remove from Wishlist' : '♡ Save to Wishlist'}
+              </button>
+            ) : (
+              <Link
+                className="btn btn-block"
+                style={{ marginTop: 12 }}
+                to="/login"
+                state={{ from: { pathname: `/product/${product._id}` } }}
+              >
+                Sign in to save to Wishlist
+              </Link>
+            )}
+            {wishlistError && <Message>{wishlistError}</Message>}
           </div>
         </div>
       </div>

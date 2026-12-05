@@ -42,7 +42,16 @@ const userSchema = new mongoose.Schema(
       enum: ['user', 'admin'],
       default: 'user'
     },
-    address: addressSchema
+    address: addressSchema,
+    wishlist: {
+      type: [
+        {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: 'Product'
+        }
+      ],
+      default: []
+    }
   },
   { timestamps: true }
 );
