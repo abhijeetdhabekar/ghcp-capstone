@@ -1,0 +1,2 @@
+# Prompt: Implementation
+Act as our @implementation agent. Following `sdlc-artifacts/impl-plan.md`, let's implement the backend and frontend for the Wishlist feature. Present each file's code, apply the changes, and pause for HITL approval.

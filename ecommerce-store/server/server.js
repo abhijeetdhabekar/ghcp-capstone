@@ -12,16 +12,26 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
 const orderRoutes = require('./routes/orderRoutes');
+const wishlistRoutes = require('./routes/wishlistRoutes');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 connectDB();
 
 const app = express();
+const configuredClientOrigin = process.env.CLIENT_URL || 'http://localhost:5173';
+const developmentClientOrigins = [5173, 5174, 5175].flatMap((port) => [
+  `http://localhost:${port}`,
+  `http://127.0.0.1:${port}`
+]);
+const allowedClientOrigins =
+  process.env.NODE_ENV === 'production'
+    ? [configuredClientOrigin]
+    : [...new Set([configuredClientOrigin, ...developmentClientOrigins])];
 
 // Security & parsing middleware
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: allowedClientOrigins,
     credentials: true
   })
 );
@@ -51,6 +61,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/wishlist', wishlistRoutes);
 
 // Serve frontend build in production (optional single-deploy setup)
 if (process.env.NODE_ENV === 'production') {

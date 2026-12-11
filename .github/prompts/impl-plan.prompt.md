@@ -1,0 +1,2 @@
+# Prompt: Implementation Planning
+Act as our @scrum-master agent. Based on our requirements, architecture, and design review artifacts, create a sequenced, dependency-ordered task list for the Wishlist feature. Save the plan to `sdlc-artifacts/impl-plan.md`. Pause for explicit HITL approval.

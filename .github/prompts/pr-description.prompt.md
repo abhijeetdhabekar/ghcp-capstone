@@ -1,0 +1,2 @@
+# Prompt: PR Creation
+Act as our @release-engineer agent. Synthesize all our SDLC artifacts into a comprehensive PR description saved to `sdlc-artifacts/pr-description.md`. Pause for explicit HITL approval.

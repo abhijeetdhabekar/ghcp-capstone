@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import Loader from '../components/Loader';
 import Message from '../components/Message';
+import WishlistButton from '../components/WishlistButton';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -121,6 +122,12 @@ export default function ProductDetailsPage() {
             >
               {added ? 'Added ✓' : 'Add to Cart'}
             </button>
+            <WishlistButton
+              className="wishlist-button--details"
+              productId={product._id}
+              productName={product.name}
+              showLabel
+            />
           </div>
         </div>
       </div>

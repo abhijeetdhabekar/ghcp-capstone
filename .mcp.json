@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "atlassian": {
+  "type": "stdio",
+  "command": "uvx",
+  "args": ["mcp-atlassian"],
+  "env": {
+    "JIRA_URL": "https://jiraeu.epam.com",
+    "JIRA_PERSONAL_TOKEN": "LNbSItqlB1Tn4y7qvDowXhNOdvES6HN0mF2yfP",
+    "CONFLUENCE_URL": "https://workspace7793.atlassian.net/wiki/",
+    "CONFLUENCE_USERNAME" : "abhijeetdhabekar7793@gmail.com",
+    "CONFLUENCE_API_TOKEN": "ATATT3xFfGF0zVm0emBlMYnzW0nr0pDL4LTbls3z0C3FK91TJBuEj8q1fj3E1WF8BBaXqeojBrn78BEDdC1ST6bWVxwzw561ZB1UYFvQvg0cPNjsoxznGP3l7XbY-oNt2F8QYZ3i4jxRqV33mEkycS1cVD6mHYH43Eq2mdvtQgBWJNxcGPtP6oI=D9455C91"
+  }
+},
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    }
+  }
+}

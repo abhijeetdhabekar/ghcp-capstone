@@ -1,0 +1,2 @@
+# Prompt: Code Review
+Act as our @code-reviewer agent. Audit the implementation in `ecommerce-store/server/` and `ecommerce-store/client/` against our 7-point quality checklist. Save the report to `sdlc-artifacts/code-review.md`. Pause for explicit HITL approval.
