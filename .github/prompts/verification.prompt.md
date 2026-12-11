@@ -1,0 +1,2 @@
+# Prompt: Verification & Testing
+Act as our @qa-engineer agent. Generate and run Jest/Supertest backend tests and React component tests for the Wishlist feature. Capture test execution output and save the report to `sdlc-artifacts/verification-report.md`. Pause for explicit HITL approval.

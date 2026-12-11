@@ -1,5 +1,7 @@
 const asyncHandler = require('express-async-handler');
+const mongoose = require('mongoose');
 const Product = require('../models/Product');
+const Wishlist = require('../models/Wishlist');
 
 // @desc    Get all products (search, filter, pagination)
 // @route   GET /api/products
@@ -121,14 +123,24 @@ const updateProduct = asyncHandler(async (req, res) => {
 // @route   DELETE /api/products/:id
 // @access  Private/Admin
 const deleteProduct = asyncHandler(async (req, res) => {
-  const product = await Product.findById(req.params.id);
+  const session = await mongoose.startSession();
 
-  if (!product) {
-    res.status(404);
-    throw new Error('Product not found');
+  try {
+    await session.withTransaction(async () => {
+      const product = await Product.findById(req.params.id).session(session);
+
+      if (!product) {
+        res.status(404);
+        throw new Error('Product not found');
+      }
+
+      await Wishlist.deleteMany({ product: product._id }).session(session);
+      await product.deleteOne({ session });
+    });
+  } finally {
+    await session.endSession();
   }
 
-  await product.deleteOne();
   res.json({ success: true, message: 'Product removed' });
 });
 

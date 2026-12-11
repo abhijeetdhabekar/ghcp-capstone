@@ -1,0 +1,2 @@
+# Prompt: Design Review
+Act as our @design-reviewer agent. Audit `sdlc-artifacts/architecture.md` for design flaws, IDOR vulnerabilities, JWT authentication checks, and database indexing. Save the review findings and agreed mitigations into `sdlc-artifacts/design-review.md`. Pause for explicit HITL approval.

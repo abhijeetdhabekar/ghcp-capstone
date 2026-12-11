@@ -52,6 +52,11 @@ const productSchema = new mongoose.Schema(
       min: 0,
       default: 0
     },
+    wishlistRevision: {
+      type: Number,
+      default: 0,
+      select: false
+    },
     rating: {
       type: Number,
       default: 0

@@ -41,6 +41,7 @@ export default function Header() {
           </Link>
           {user ? (
             <>
+              <Link to="/wishlist">Wishlist</Link>
               <Link to="/orders">Orders</Link>
               {isAdmin && <Link to="/admin">Admin</Link>}
               <button className="btn btn-sm" onClick={logout}>
